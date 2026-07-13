@@ -14,25 +14,36 @@
 ## 最后面试问题：为什么CTR/CVR用Log Loss而非MSE(根据AI答案)
 
 CTR/CVR 预估本质上是一个二分类概率预测问题。对于每一个样本，标签通常为：
+
 $y \in \{0, 1\}$
 
 
 模型输出概率：
+
 $
 \hat{p} = P(y=1 \mid x)
 $
+
 ，其中 $x$ 表示用户特征、广告特征和上下文特征。
 
 ### 1. CTR/CVR 符合 Bernoulli 分布建模
 
 点击/转化只有Yes/No两种结果，把标签 $y$ 看作服从 Bernoulli 分布：
+
 $y \sim \text{Bernoulli}(p)$
 
-其概率质量函数为：$P(y \mid x) = p^y(1-p)^{1-y}$
+其概率质量函数为：
+
+$P(y \mid x) = p^y(1-p)^{1-y}$
 
 
-所以对于单个样本，似然函数为：$P(y \mid x) = p^y(1-p)^{1-y}$
-，则有最大化似然：$\max p^y(1-p)^{1-y}$
+所以对于单个样本，似然函数为：
+
+$P(y \mid x) = p^y(1-p)^{1-y}$
+
+，则有最大化似然：
+
+$\max p^y(1-p)^{1-y}$
 
 对似然函数先取对数再取负，得到negative log-likelihood：
 
